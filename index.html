@@ -65,6 +65,7 @@
     [0, 0, 0, 0, 0, 0, 0, 0],
     [0, 0, 0, 0, 0, 0, 0, 0]
   ];
+  let turn = 1; // 1: 黒のターン, -1: 白のターン
 
   function render(){
     boardEl.innerHTML = "";
@@ -78,6 +79,12 @@
         } else if (board[y][x] === -1){
           cell.textContent = '●';
           cell.classList.add('white');
+        }
+        cell.onclick = () => {
+           if (board[y][x] === 0){}
+           board[y][x] = turn;
+           turn = -turn;
+           render();
         }
         boardEl.appendChild(cell);
       }
