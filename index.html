@@ -4,6 +4,47 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>目指せ大逆転！オセロ</title>
+  <style>
+    body{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      font-family:sans-serif;
+      background-color:#f0f0f0;
+      min-height:100vh;
+      justify-content:center;
+      margin:0;
+      gap:16px;
+      padding-bottom: 120px;
+      box-sizing: border-box;
+    }
+
+  h1 {
+    font-size: 36px;
+    margin: 0;
+    color: #333;
+    letter-spacing: 2px;
+  }
+      #board{
+      display:grid;
+      grid-template-columns:repeat(8,64px);
+      grid-template-rows:repeat(8,64px);
+      gap:2px;
+      background-color:#1b5e20;
+      padding:8px;
+      border-radius:8px;
+    }
+    .cell{
+      background-color:#2e7d32;
+      font-size:48px;
+      display:flex;
+      align-items:center;
+      justify-content: center;
+      cursor:pointer;
+    }
+    .black{ color:#111; }
+    .white{ color:#fff; }
+</style>
 </head>
 <body>
   <h1>目指せ大逆転！オセロ</h1>
@@ -12,6 +53,8 @@
   <button id="resetButton">リセット</button>
 
 <script>
+  const boardEl =document.getElementById('board');
+  const messageEl = document.getElementById('message');
   const board = [
     [0, 0, 0, 0, 0, 0, 0, 0],
     [0, 0, 0, 0, 0, 0, 0, 0],
@@ -22,6 +65,25 @@
     [0, 0, 0, 0, 0, 0, 0, 0],
     [0, 0, 0, 0, 0, 0, 0, 0]
   ];
+
+  function render(){
+    boardEl.innerHTML = "";
+    for (let y = 0; y < 8; y++){
+      for (let x = 0; x < 8; x++){
+        const cell = document.createElement('div');
+        cell.className = 'cell';
+        if (board[y][x] === 1){
+          cell.textContent = '●';
+          cell.classList.add('black');
+        } else if (board[y][x] === -1){
+          cell.textContent = '●';
+          cell.classList.add('white');
+        }
+        boardEl.appendChild(cell);
+      }
+    }
+  }
+  render();
 </script>
 </body>
 </html>
