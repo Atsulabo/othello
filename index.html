@@ -90,6 +90,44 @@
       }
     }
   }
+<<<<<<< Updated upstream
+=======
+  function canFlip(y, x, color){
+    //8方向に＋１する処理
+    const dirs = [
+      [0, 1], // 右
+      [1, 0], // 下
+      [0, -1], // 左
+      [-1, 0], // 上
+      [1, 1], // 右下
+      [1, -1], //左下
+      [-1, 1], //右上
+      [-1, -1], //左上
+    ];
+    for (const [dy, dx] of dirs) {
+            let ny = y + dy;
+          let nx = x + dx;
+          while (ny >= 0 && ny < 8 && nx >= 0 && nx < 8 && board[ny][nx] === -color){
+            ny += dy;
+            nx += dx;
+            if (ny >= 0 && ny < 8 && nx >= 0 && nx < 8 && board[ny][nx] === color){
+              return true; //挟める
+            }
+          }
+    }
+    return false; //挟めない
+  }
+  function canFlipRight(y, x, color) {
+      let nx = x + 1; //調べる位置
+      while (nx < 8 &&board[y][nx] === -color){
+          nx++;
+          if (board[y][nx] === color){
+            return true; //挟める
+          }
+      }
+      return false; //挟めない
+  }
+>>>>>>> Stashed changes
   render();
 </script>
 </body>
