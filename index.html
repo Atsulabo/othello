@@ -81,15 +81,33 @@
           cell.classList.add('white');
         }
         cell.onclick = () => {
-           if (board[y][x] === 0){}
-           board[y][x] = turn;
-           turn = -turn;
-           render();
+           if (board[y][x] === 0){
+              board[y][x] = turn;
+              turn = -turn;
+              render();
+           }
         }
         boardEl.appendChild(cell);
       }
     }
   }
+ /**
+ * 右方向に挟めるか調べる
+ * @param {number} y - 行
+ * @param {number} x - 列
+ * @param {number} color - 石の色（1:黒、-1:白）
+ * @returns {boolean} 挟めるならtrue
+ */
+    function canFlipRight(y, x, color) {
+        let nx = x + 1; //調べる位置
+        while (nx < 8 &&board[y][nx] === -color){
+            nx++;
+            if (board[y][nx] === color){
+              return true; //挟める
+            }
+        }
+        return false; //挟めない
+    }
   render();
 </script>
 </body>
